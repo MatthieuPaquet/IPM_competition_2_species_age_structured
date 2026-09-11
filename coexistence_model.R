@@ -2,7 +2,6 @@
 #we decide to fix the maturation rate gamma=1 for both species for simplicity
 #and because in practice probably few real systems would use such configuration
 
-setwd("/home/matpaquet/Documents/IPM_competition_2_species_age_structured")
 library(nimble)
 library(mcmcplots)
 parameterset <- 1

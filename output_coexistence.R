@@ -1,9 +1,8 @@
-setwd("/home/matpaquet/Documents/IPM_competition_2_species_age_structured")
 library(coda)
 library(viridis)
 library(scatterplot3d) 
 #parameter set
-parameterset <- 1
+parameterset <- 4
 samplers <- "AF_slice"
 #samplers <- "defaultsamplers"
 #samplers <- "RW_block"

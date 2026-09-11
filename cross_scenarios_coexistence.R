@@ -1,7 +1,6 @@
 library(latex2exp)
 library(xtable)
 #load the four sets of 100 simulated data and their parameter values
-setwd("/home/matpaquet/Documents/IPM_competition_2_species_age_structured")
 load("data/data_coexistence_model_param1AF_slice100juvmarked50nests30nyearsddpriorexp.Rdata")
 list.simul_1 <- list.simul
 remove(list.simul)
