@@ -25,3 +25,13 @@ Save summary results to be used by the next script:
 Pool summary results from all parameter sets and prior sets.
 
 Plot and save manuscript figures and tables
+
+### Additional scripts to evaluate model fit regarding the estimation of age specific abundances:
+
+## output_coexistence_Nestimates.R
+
+Extract summary data of year specific abundance estimates
+
+## plots_coverages_Nestimates.R
+
+Plot estimated and true abundances for the first simulated time series of each parameter set, then compute mean coverages of year specific abundances.
