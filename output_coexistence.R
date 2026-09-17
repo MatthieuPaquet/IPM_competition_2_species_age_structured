@@ -2,7 +2,7 @@ library(coda)
 library(viridis)
 library(scatterplot3d) 
 #parameter set
-parameterset <- 4
+parameterset <- 1
 samplers <- "AF_slice"
 #samplers <- "defaultsamplers"
 #samplers <- "RW_block"
@@ -25,51 +25,9 @@ nmarked <- 100
 nnests <- 50
 load(file = paste("data/data_coexistence_model_param",parameterset,samplers,nmarked,"juvmarked",nnests,"nests",nyears,"nyears",ddpriors,".Rdata",sep=""))
 list2env(paramvalues,.GlobalEnv)
-#If want some plots that takes time to run
-PLOT <- F
 n.simul <- length(list.samples)
 n.param <- dim(list.samples[[1]]$chain1)[2]
 n.years <- length(list.simul[[1]]$N1a)
-if (PLOT){
-  for (i in 1:n.simul) {
-    plot(list.samples[[i]]$chain1[,'alphs[1, 1]'],type="l",ylim=c(-0.1,1))
-    points(list.samples[[i]]$chain2[,'alphs[1, 1]'],type="l",col="blue")
-    abline(h=alphs[1,1],col="red")
-    plot(list.samples[[i]]$chain1[,'alphs[2, 1]'],type="l",ylim=c(-0.1,1))
-    points(list.samples[[i]]$chain2[,'alphs[2, 1]'],type="l",col="blue")
-    abline(h=alphs[2,1],col="red")
-    plot(list.samples[[i]]$chain1[,'alphs[1, 2]'],type="l",ylim=c(-0.1,1))
-    points(list.samples[[i]]$chain2[,'alphs[1, 2]'],type="l",col="blue")
-    abline(h=alphs[1,2],col="red")
-    plot(list.samples[[i]]$chain1[,'alphs[2, 2]'],type="l",ylim=c(-0.1,1))
-    points(list.samples[[i]]$chain2[,'alphs[2, 2]'],type="l",col="blue")
-    abline(h=alphs[2,2],col="red")
-    plot(list.samples[[i]]$chain1[,'betas[1, 1]'],type="l",ylim=c(-0.1,1))
-    points(list.samples[[i]]$chain2[,'betas[1, 1]'],type="l",col="blue")
-    abline(h=betas[1,1],col="red")
-    plot(list.samples[[i]]$chain1[,'betas[2, 1]'],type="l",ylim=c(-0.1,1))
-    points(list.samples[[i]]$chain2[,'betas[2, 1]'],type="l",col="blue")
-    abline(h=betas[2,1],col="red")
-    plot(list.samples[[i]]$chain1[,'betas[1, 2]'],type="l",ylim=c(-0.1,1))
-    points(list.samples[[i]]$chain2[,'betas[1, 2]'],type="l",col="blue")
-    abline(h=betas[1,2],col="red")
-    plot(list.samples[[i]]$chain1[,'betas[2, 2]'],type="l",ylim=c(-0.1,1))
-    points(list.samples[[i]]$chain2[,'betas[2, 2]'],type="l",col="blue")
-    abline(h=betas[2,2],col="red")
-    plot(list.samples[[i]]$chain1[,'fert1'],type="l",ylim=c(0,100))
-    points(list.samples[[i]]$chain2[,'fert1'],type="l",col="blue")
-    abline(h=fert1,col="red")
-    plot(list.samples[[i]]$chain1[,'fert2'],type="l",ylim=c(0,100))
-    points(list.samples[[i]]$chain2[,'fert2'],type="l",col="blue")
-    abline(h=fert2,col="red")
-    plot(list.samples[[i]]$chain1[,'phi1'],type="l",ylim=c(0,1))
-    points(list.samples[[i]]$chain2[,'phi1'],type="l",col="blue")
-    abline(h=phi1,col="red")
-    plot(list.samples[[i]]$chain1[,'phi2'],type="l",ylim=c(0,1))
-    points(list.samples[[i]]$chain2[,'phi2'],type="l",col="blue")
-    abline(h=phi2,col="red")
-  }#plots
-}
 
 gelman.table <- matrix(NA,n.simul,n.param)
 effective.size <- matrix(NA,n.simul,n.param)
@@ -82,8 +40,8 @@ for(s in 1:n.simul){
   }#i
 }#s
 colnames(gelman.table) <- colnames( effective.size)<-names(list.samples[[1]]$chain1[1,])
-#select subset for which "alpha" parameters (i.e., on the density dependent functions)
-#converged and mix OK (based on gelman diagnostic and effective sample size)
+#select subset for which parameters on the density dependent functions
+#converged and mix OK (based on Gelman diagnostic and effective sample size)
 gelman.table.alphas<-gelman.table[,c("alphs[1, 1]", "alphs[2, 1]", "alphs[1, 2]", "alphs[2, 2]",
                                      "betas[1, 1]", "betas[2, 1]", "betas[1, 2]", "betas[2, 2]",
                                      "fert1","fert2","phi1","phi2")]
@@ -122,24 +80,20 @@ for (i in 1:length(list.samples)) {
   x[[i]] <- rbind(list.samples[[i]]$chain1,list.samples[[i]]$chain2)
 }#i
 list.samples.converg <- x[incl]
+#extract estimated parameter values from MCMC samples
 n.simul.conv <- length(list.samples.converg)
 n.samples <- nrow(list.samples.converg[[1]])
 n.param <- length( list.samples.converg[[1]][1,])
-n.n <- 100
 alpha11est <- alpha12est <- alpha21est <- alpha22est <-
   betas11est <- betas12est <- betas21est <- betas22est <-
-  fert1est <- fert2est <- phi1est <- phi2est <- s1aest <- s2aest <-
+  fert1est <- fert2est <- phi1est <- phi2est <- s1aest <- s2aest <- 
+  p1est <- p2est <- 
   matrix(NA,n.simul.conv,n.samples)
-#these are to plot estimated yearly abundances and demographic rates 
 N1jest <- array(NA,dim=c(n.simul.conv,n.years,n.samples))
 N1aest <- array(NA,dim=c(n.simul.conv,n.years,n.samples))
 N2jest <- array(NA,dim=c(n.simul.conv,n.years,n.samples))
 N2aest <- array(NA,dim=c(n.simul.conv,n.years,n.samples))
 
-fledg.rate.1est <- array(NA,dim=c(n.simul.conv,n.years,n.samples))
-fledg.rate.2est <- array(NA,dim=c(n.simul.conv,n.years,n.samples))
-svar1est <- array(NA,dim=c(n.simul.conv,n.years-1,n.samples))
-svar2est <- array(NA,dim=c(n.simul.conv,n.years-1,n.samples))
 for (s in 1:n.simul.conv) {
   for (i in 1:n.samples) {
     mcmc<-list.samples.converg[[s]][i,]
@@ -157,157 +111,14 @@ for (s in 1:n.simul.conv) {
     phi2est[s,i] = mcmc['phi2']
     s1aest[s,i] = mcmc['s1a']
     s2aest[s,i] = mcmc['s2a']
+    p1est[s,i] = mcmc['p1']
+    p2est[s,i] = mcmc['p2']
     N1jest[s,,i] = mcmc[grep('^N1j\\[', names(mcmc))]
     N1aest[s,,i] = mcmc[grep('^N1a\\[', names(mcmc))]
     N2jest[s,,i] = mcmc[grep('^N2j\\[', names(mcmc))]
     N2aest[s,,i] = mcmc[grep('^N2a\\[', names(mcmc))]
-    fledg.rate.1est[s,,i] = mcmc[grep('^fledg.rate.1\\[', names(mcmc))]
-    fledg.rate.2est[s,,i] = mcmc[grep('^fledg.rate.2\\[', names(mcmc))]
-    svar1est[s,,i] = mcmc[grep('^svar1\\[', names(mcmc))]
-    svar2est[s,,i] = mcmc[grep('^svar2\\[', names(mcmc))]
   }#i
 }#s
-if (PLOT){
-  #posterior correlations within functions
-  par(mfrow=c(2,2))
-  plot(alpha11est,alpha12est,col=rgb(0,0,0,0.1))
-  plot(fert1est,alpha11est,col=rgb(0,0,0,0.1))
-  plot(fert1est,alpha12est,col=rgb(0,0,0,0.1))
-  scatterplot3d(as.vector(alpha11est),as.vector(alpha12est),as.vector(fert1est),angle=55,color =rgb(0,0,0,alpha=0.1))
-  plot.new()
-  par(mfrow=c(2,2))
-  plot(alpha22est,alpha21est,col=rgb(0,0,0,0.1))
-  plot(fert2est,alpha22est,col=rgb(0,0,0,0.1))
-  plot(fert2est,alpha21est,col=rgb(0,0,0,0.1))
-  plot.new()
-  par(mfrow=c(2,2))
-  plot(betas11est,betas12est,col=rgb(0,0,0,0.1))
-  plot(phi1est,betas11est,col=rgb(0,0,0,0.1))
-  plot(phi1est,betas12est,col=rgb(0,0,0,0.1))
-  plot.new()
-  par(mfrow=c(2,2))
-  plot(betas22est,betas21est,col=rgb(0,0,0,0.1))
-  plot(phi2est,betas22est,col=rgb(0,0,0,0.1))
-  plot(phi2est,betas21est,col=rgb(0,0,0,0.1))
-}#plots
-#get the true functional responses between density and vital rates
-N1asimul <- matrix(NA,n.simul,n.years)
-N2asimul <- matrix(NA,n.simul,n.years)
-for (i in 1:n.simul) {
-  for (t in 1:n.years) {
-    N1asimul[i,t] <- list.simul[[i]]$N1a[t]
-    N2asimul[i,t] <- list.simul[[i]]$N2a[t]
-  }
-}
-N1a <- seq(0,max(N1asimul),length=n.n) #density index adults species1
-N2a <- seq(0,max(N2asimul),length=n.n) #density index adults species2
-##
-surv1a <- surv2a <-
-  fec1 <- fec2 <- matrix(NA,n.n,n.n) 
-for (i in 1:n.n) {
-  surv1a[,i] <- phi1/(1+betas[1,1]*N1a+betas[1,2]*N2a[i])
-  surv2a[,i] <- phi2/(1+betas[2,1] * N1a + betas[2,2] * N2a[i])
-  fec1[,i] <- fert1 / (1+alphs[1,1] * N1a + alphs[1,2] * N2a[i])
-  fec2[,i] <- fert2 / (1+ alphs[2,1] * N1a + alphs[2,2] * N2a[i])
-}#i
-
-surv1aestmean <- surv2aestmean <-
-  fec1estmean <- fec2estmean <- matrix(NA,n.n,n.n)
-surv1aest <- surv2aest <-
-  fec1est <- fec2est <- array(NA,dim=c(n.simul.conv,n.n,n.n)) 
-for (i in 1:n.n) {
-  for(j in 1:n.n) {
-    for (s in 1:n.simul.conv) {
-      surv1aest[s,j,i] <- mean(phi1est[s,] / (1 + betas11est[s,] * N1a[j] + betas12est[s,] * N2a[i]))
-      surv2aest[s,j,i] <- mean(phi2est[s,] / (1 + betas21est[s,] * N1a[j] + betas22est[s,] * N2a[i]))
-      fec1est[s,j,i] <- mean(fert1est[s,] / (1 + alpha11est[s,] * N1a[j] + alpha12est[s,] * N2a[i]))
-      fec2est[s,j,i] <- mean(fert2est[s,] / (1 + alpha21est[s,] * N1a[j] + alpha22est[s,] * N2a[i]))
-    }#s
-    surv1aestmean[j,i] <- mean(surv1aest[,j,i])
-    surv2aestmean[j,i] <- mean(surv2aest[,j,i])
-    fec1estmean[j,i] <- mean(fec1est[,j,i])
-    fec2estmean[j,i] <- mean(fec2est[,j,i])
-  }#j
-}#i
-plot.new()
-par(mfrow = c(1, 1), cex.axis = 0.8, cex.lab = 1, mar = c(10, 3, 3, 3), las = 1)
-pmat <- persp(z = surv1a,x=N1a,y=N2a,xlab="N1a",ylab="N2a",zlab="Survival species 1",
-              zlim=c(0,0.75),ticktype="detailed")
-for (i in 1:n.n){
-  for (s in 1:n.simul.conv) {
-    lines(trans3d(z = surv1aest[s,,i],x=N1a,y=N2a[i],pmat),col=viridis(11,alpha=.2)[10])
-  }#s
-}#i
-for (i in 1:n.n){
-  lines(trans3d(z = surv1aestmean[,i],x=N1a,y=N2a[i],pmat),col=viridis(11,alpha=.5)[7])
-  lines(trans3d(z = surv1a[,i],x=N1a,y=N2a[i],pmat),col="black")
-}#i
-pmat <- persp(z = surv2a,x=N1a,y=N2a,xlab="N1a",ylab="N2a",zlab="Survival species 2",
-              zlim=c(0,0.75),ticktype="detailed")
-for (i in 1:n.n){
-  for (s in 1:n.simul.conv) {
-    lines(trans3d(z = surv2aest[s,,i],x=N1a,y=N2a[i],pmat),col=viridis(11,alpha=.2)[10])
-  }#s
-}#i
-for (i in 1:n.n){
-  lines(trans3d(z = surv2aestmean[,i],x=N1a,y=N2a[i],pmat),col=viridis(11,alpha=.5)[7])
-  lines(trans3d(z = surv2a[,i],x=N1a,y=N2a[i],pmat),col="black")
-}#i
-
-pmat <- persp(z = fec1,x=N1a,y=N2a,xlab="N1a",ylab="N2a",zlab="Fecundity species 1",
-              zlim=c(0,40),ticktype="detailed")
-for (i in 1:n.n){
-  for (s in 1:n.simul.conv) {
-    lines(trans3d(z = fec1est[s,,i],x=N1a,y=N2a[i],pmat),col=viridis(11,alpha=.2)[10])
-  }#s
-}#i
-for (i in 1:n.n){
-  lines(trans3d(z = fec1estmean[,i],x=N1a,y=N2a[i],pmat),col=viridis(11,alpha=.5)[7])
-  lines(trans3d(z = fec1[,i],x=N1a,y=N2a[i],pmat),col="black")
-}#i
-pmat <- persp(z = fec2,x=N1a,y=N2a,xlab="N1a",ylab="N2a",zlab="Fecundity species 2",
-              zlim=c(0,40),ticktype="detailed")
-for (i in 1:n.n){
-  for (s in 1:n.simul.conv) {
-    lines(trans3d(z = fec2est[s,,i],x=N1a,y=N2a[i],pmat),col=viridis(11,alpha=.2)[10])
-  }#s
-}#i
-for (i in 1:n.n){
-  lines(trans3d(z = fec2estmean[,i],x=N1a,y=N2a[i],pmat),col=viridis(11,alpha=.5)[7])
-  lines(trans3d(z = fec2[,i],x=N1a,y=N2a[i],pmat),col="black")
-}#i
-##computation of juvenile survival and fecundity at equilibrium abundances
-#Will be later used to define intercepts of "phenomenological" models with abundances centered
-#adapted from code in Bardon and Barraquand
-#get equilibriums numerically
-#3. Creating vectors
-years <- 3000
-N1jdet<-rep(NA,years+1)
-N2jdet<-rep(NA,years+1)
-N1adet<-rep(NA,years+1)
-N2adet<-rep(NA,years+1)
-svar1jdet<-rep(NA,years+1)
-svar2jdet<-rep(NA,years+1)
-#4. INITIALIZATION
-N0 <- 100
-N1jdet[1] <-N0
-N1adet[1] <-N0
-N2jdet[1] <-N0
-N2adet[1] <-N0
-for (t in 1:years){
-  svar1jdet[t] <- phi1/(1+betas[1,1]*N1adet[t]+betas[1,2]*N2adet[t])
-  svar2jdet[t] <- phi2/(1+betas[2,1]*N1adet[t]+betas[2,2]*N2adet[t]) 
-  N1jdet[t+1]<- fert1/(1+alphs[1,1]*N1adet[t]+alphs[1,2]*N2adet[t])*N1adet[t]
-  N2jdet[t+1]<- fert2/(1+alphs[2,2]*N2adet[t]+alphs[2,1]*N1adet[t])*N2adet[t]
-  N1adet[t+1]<-svar1jdet[t]*N1jdet[t]+s1a*N1adet[t] 
-  N2adet[t+1]<-svar2jdet[t]*N2jdet[t]+s2a*N2adet[t]
-}#t
-N1astar <- N1adet[years+1]
-N2astar <- N2adet[years+1]
-surv1star <- phi1 / (1+betas[1,1] * N1astar + betas[1,2] * N2astar)
-surv2star <- phi2 / (1+betas[2,1] * N1astar + betas[2,2] * N2astar)
-fec1star <- fert1 / (1+alphs[1,1] * N1astar + alphs[1,2] * N2astar)
-fec2star <- fert2 / (1+alphs[2,2] * N2astar + alphs[2,1] * N1astar)
 
 # CALCULATE THE INVASION CRITERIAS FROM THE TRUE PARAMETER VALUES
 #note that since gamma (stage transition probability) is set to 1, C=0
@@ -332,21 +143,9 @@ n2astarsingleest <- ((- alpha22est - betas22est) + sqrt( (alpha22est + betas22es
                                                            (-D2est +1))) / (2 * alpha22est * betas22est)
 inv1est <- D1est / ((1 + betas12est * n2astarsingleest) * (1 + alpha12est * n2astarsingleest))
 inv2est <- D2est / ((1 + betas21est * n1astarsingleest) * (1 + alpha21est * n1astarsingleest))
-#traceplots of estimated invasion criteria
-dev.off()
-for (i in 1:n.simul.conv) {
-  par(mfrow=c(2,1))
-  plot(inv1est[i,c(1:(dim(inv1est)[2]/2))],type="l")
-  points(inv1est[i,c(((dim(inv1est)[2]/2)+1):dim(inv1est)[2])],type="l",col="red")
-  abline(h=inv1,col="green")
-  plot(inv2est[i,c(1:(dim(inv2est)[2]/2))],type="l")
-  points(inv2est[i,c(((dim(inv2est)[2]/2)+1):dim(inv2est)[2])],type="l",col="red")
-  abline(h=inv2,col="green")
-}#i
 
 #Fujiwara criteria for fecundity and survival to check coexistence outcomes
 #simplified since gamma=1
-
 #compute true values
 f1 <- (1 / phi1) * (1 - s1a)
 f2 <- (1 / phi2) * (1-  s2a)
@@ -546,6 +345,12 @@ summary_Ralpha1 <- getestimates(Ralpha1est,Ralpha1)
 summary_Ralpha2 <- getestimates(Ralpha2est,Ralpha2)
 summary_Rbeta1 <- getestimates(Rbeta1est,Rbeta1)
 summary_Rbeta2 <- getestimates(Rbeta2est,Rbeta2)
+summary_phi1 <- getestimates(phi1est,phi1)
+summary_phi2 <- getestimates(phi2est,phi2)
+summary_fert1 <- getestimates(fert1est,fert1)
+summary_fert2 <- getestimates(fert2est,fert2)
+summary_p1 <- getestimates(p1est,p1)
+summary_p2 <- getestimates(p2est,p2)
 summary_alpha <- array(NA,dim=c(2,2,5))#5 is hard coded number of estimates
 summary_beta <- array(NA,dim=c(2,2,5))
 dimnames(summary_alpha)[[3]] <- c("simul. value","est. mean","2.5%","97.5%","coverage 95%")
@@ -559,19 +364,6 @@ summary_beta[1,1,] <- getestimates(betas11est,betas[1,1])[1:5]
 summary_beta[1,2,] <- getestimates(betas12est,betas[1,2])[1:5]
 summary_beta[2,1,] <- getestimates(betas21est,betas[2,1])[1:5]
 summary_beta[2,2,] <- getestimates(betas22est,betas[2,2])[1:5]
-plot.new()
-par(mfrow = c(1, 1), cex.axis = 0.8, cex.lab = 1, mar = c(10, 3, 3, 3), las = 1)
-plot(main ="Mean estimated invasion criteria",x='n',ylim=c(0,max(c(summary_inv1[4],summary_inv2[4])+2)),xlim=c(0.5,2.5),pch=16,xaxt='n',xlab='',ylab='')
-segments(lwd=5,c(1:2),c(summary_inv1[4],summary_inv2[4]),c(1:2),c(summary_inv1[3],summary_inv2[3]))
-points(pch=21,x=c(1:2),c(summary_inv1[2],summary_inv2[2]),col="black",bg= viridis(6)[4],cex=2)
-points(pch=19,x=c(1:2),c(summary_inv1[1],summary_inv2[1]),col="red",cex=1)
-mtext( par(las=2),text=c("invasion criteria sp.1","invasion criteria sp.2"),
-       at=c(1:2), side=1,cex=1)
-abline(h=1)
-text("95% Coverages:",x=0.7,y=max(c(summary_inv1[4],summary_inv2[4])+1))
-text(round(summary_inv1[5],2),x=1,y=max(c(summary_inv1[4],summary_inv2[4])+1))
-text(round(summary_inv2[5],2),x=2,y=max(c(summary_inv1[4],summary_inv2[4])+1))
-legend('topright',col="red",legend="true value",pch=19)
 
 getquantiles <- function(mcmcsample) {
   n.simul.conv <- nrow(mcmcsample)
@@ -618,5 +410,7 @@ competoutcome
 save(competoutcome,qt_inv1est,qt_inv2est,summary_inv1,summary_inv2,
      summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
      summary_alpha,summary_beta,alpha.overlap,beta.overlap,
+     summart_phi1,summary_phi2,summary_fert1,summary_fert2,
+     summary_p1,summary_p2,
      file = paste0("data/summary_data",parameterset,ddpriors,".Rdata"))
 sessionInfo()
