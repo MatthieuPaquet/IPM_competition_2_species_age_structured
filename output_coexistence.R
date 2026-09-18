@@ -1,6 +1,5 @@
 library(coda)
 library(viridis)
-library(scatterplot3d) 
 #parameter set
 parameterset <- 1
 samplers <- "AF_slice"
@@ -189,7 +188,6 @@ overlap <- function(data,prior,minv,maxv,freqv,xlabel,truevalue) {
   # OVERLAP calculates the proportion overlap between the
   # prior and posterior using a kernel density to approximate
   # posterior
-  # Also plots a graph of prior and posterior
   # 'data' contains the posterior chain
   # 'prior' contains a vector of prior values evaluated at same interval
   # as 'minv', 'maxv' and 'freqv' values given
@@ -210,10 +208,6 @@ overlap <- function(data,prior,minv,maxv,freqv,xlabel,truevalue) {
       overlap=overlap+prior[i]*freqv
     }
   }
-  
-  plot(x,fK,type = "l",ylab="f",xlab=xlabel)
-  lines(x,prior,lty=2)
-  abline(v=truevalue)#added
   return(overlap)
 }
 
@@ -256,13 +250,10 @@ if (PRIOR == "EXP") {
       betaprior <-  dlnorm(xx,log(0.8)+0.05, sdlog = sqrt(0.05))
     }}}
 for (i in 1:n.simul.conv) {
-  if (i==1) {pdf(file=paste0("plots/example_overlap_beta",parameterset,ddpriors,".pdf"),width=8.6,height=8.6)}
-  par(mfrow=c(2,2))
   beta.overlap[1,1,i]<-overlap(betas11est[i,],betaprior,minv,maxv,freqv,expression(beta11),betas[1,1])
   beta.overlap[1,2,i]<-overlap(betas12est[i,],betaprior,minv,maxv,freqv,expression(beta12),betas[1,2])
   beta.overlap[2,1,i]<-overlap(betas21est[i,],betaprior,minv,maxv,freqv,expression(beta21),betas[2,1])
   beta.overlap[2,2,i]<-overlap(betas22est[i,],betaprior,minv,maxv,freqv,expression(beta22),betas[2,2])
-  dev.off()
 }
 summary(beta.overlap)
 minv<-0
@@ -281,21 +272,16 @@ if (PRIOR == "EXP") {
       alphaprior <-  dlnorm(xx,log(0.8)+0.05, sdlog = sqrt(0.05))
     }}}
 for (i in 1:n.simul.conv) {
-  if (i==1) {pdf(file=paste0("plots/example_overlap_alpha",parameterset,ddpriors,".pdf"),width=8.6,height=8.6)}
-  par(mfrow=c(2,2))
   alpha.overlap[1,1,i]<-overlap(alpha11est[i,],alphaprior,minv,maxv,freqv,expression(alpha11),alphs[1,1])
   alpha.overlap[1,2,i]<-overlap(alpha12est[i,],alphaprior,minv,maxv,freqv,expression(alpha12),alphs[1,2])
   alpha.overlap[2,1,i]<-overlap(alpha21est[i,],alphaprior,minv,maxv,freqv,expression(alpha21),alphs[2,1])
   alpha.overlap[2,2,i]<-overlap(alpha22est[i,],alphaprior,minv,maxv,freqv,expression(alpha22),alphs[2,2])
-dev.off()
   }
 summary(alpha.overlap)
 minv<-0
 maxv<-150
 freqv<-1
 xx <- seq(minv,maxv,freqv)
-plot.new()
-par(mfrow=c(2,1))
 fert.overlap <- matrix(NA,nrow=2,ncol=n.simul.conv)
 fert1prior <-  dlnorm(xx,fert1priormeanlog, sd=sdprior)
 fert2prior <-  dlnorm(xx,fert2priormeanlog, sd=sdprior)
@@ -305,13 +291,10 @@ for (i in 1:n.simul.conv) {
 }
 summary(fert.overlap[1,])
 summary(fert.overlap[2,])
-plot.new()
 minv<-0
 maxv<-1
 freqv<-0.01
 xx <- seq(minv,maxv,freqv)
-plot.new()
-par(mfrow=c(2,1))
 phi.overlap <- matrix(NA,nrow=2,ncol=n.simul.conv)
 phiprior <-  dunif(xx,0,1)
 for (i in 1:n.simul.conv) {
@@ -407,7 +390,7 @@ if((qt_inv1est[i,1] > 1 ) & (qt_inv2est[i,1] > 1)) {competoutcome[i,1] <- "coexi
   }
 }#i
 competoutcome
-save(competoutcome,qt_inv1est,qt_inv2est,summary_inv1,summary_inv2,
+save(paramvalues,competoutcome,qt_inv1est,qt_inv2est,summary_inv1,summary_inv2,
      summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
      summary_alpha,summary_beta,alpha.overlap,beta.overlap,
      summary_phi1,summary_phi2,summary_fert1,summary_fert2,

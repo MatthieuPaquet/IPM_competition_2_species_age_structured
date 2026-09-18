@@ -1,83 +1,5 @@
 library(latex2exp)
 library(xtable)
-#load the four sets of 100 simulated data and their parameter values
-load("data/data_coexistence_model_param1AF_slice100juvmarked50nests30nyearsddpriorexp.Rdata")
-list.simul_1 <- list.simul
-remove(list.simul)
-paramvalues_1 <- paramvalues
-remove(paramvalues)
-load("data/data_coexistence_model_param2AF_slice100juvmarked50nests30nyearsddpriorexp.Rdata")
-remove(list.samples)
-list.simul_2 <- list.simul
-remove(list.simul)
-paramvalues_2 <- paramvalues
-remove(paramvalues)
-load("data/data_coexistence_model_param3AF_slice100juvmarked50nests30nyearsddpriorexp.Rdata")
-remove(list.samples)
-list.simul_3 <- list.simul
-remove(list.simul)
-paramvalues_3 <- paramvalues
-remove(paramvalues)
-load("data/data_coexistence_model_param4AF_slice100juvmarked50nests30nyearsddpriorexp.Rdata")
-remove(list.samples)
-list.simul_4 <- list.simul
-remove(list.simul)
-paramvalues_4 <- paramvalues
-remove(paramvalues)
-nyears <- coexconstants$nyears
-#plot time series and associated count data
-pdf(file=paste("plots/compare_timeseries.pdf",sep=""),width=8.6,height=8.6)
-par(mfrow=c(2,2))
-plot(1:nyears, list.simul_1[[1]]$N1j, type='l', lwd=3, ylim=c(0,300),
-     col='#7fa626', ylab='population size', xlab='years')
-lines(1:nyears, list.simul_1[[1]]$N1a, type='l', lwd=3, col='#2d5f17')
-lines(1:nyears, list.simul_1[[1]]$N2j, type='l', lwd=3, col='#2997af')
-lines(1:nyears, list.simul_1[[1]]$N2a, type='l', lwd=3, col='#085a6b')
-lines(1:nyears, list.simul_1[[1]]$N1jobs, type='p', lwd=3, col='#7fa626')
-lines(1:nyears, list.simul_1[[1]]$N1aobs, type='p', lwd=3, col='#2d5f17')
-lines(1:nyears, list.simul_1[[1]]$N2jobs, type='p', lwd=3, col='#2997af')
-lines(1:nyears, list.simul_1[[1]]$N2aobs, type='p', lwd=3, col='#085a6b')
-abline(h=0)
-legend('topleft',legend="Parameter set 1",bty = "n")
-mtext("A",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
-plot(1:nyears, list.simul_2[[1]]$N1j, type='l', lwd=3, ylim=c(0,300),
-     col='#7fa626', ylab='population size', xlab='years')
-lines(1:nyears, list.simul_2[[1]]$N1a, type='l', lwd=3, col='#2d5f17')
-lines(1:nyears, list.simul_2[[1]]$N2j, type='l', lwd=3, col='#2997af')
-lines(1:nyears, list.simul_2[[1]]$N2a, type='l', lwd=3, col='#085a6b')
-lines(1:nyears, list.simul_2[[1]]$N1jobs, type='p', lwd=3, col='#7fa626')
-lines(1:nyears, list.simul_2[[1]]$N1aobs, type='p', lwd=3, col='#2d5f17')
-lines(1:nyears, list.simul_2[[1]]$N2jobs, type='p', lwd=3, col='#2997af')
-lines(1:nyears, list.simul_2[[1]]$N2aobs, type='p', lwd=3, col='#085a6b')
-abline(h=0)
-legend('topleft',legend="Parameter set 2",bty = "n")
-mtext("B",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
-plot(1:nyears, list.simul_3[[1]]$N1j, type='l', lwd=3, ylim=c(0,300),
-     col='#7fa626', ylab='population size', xlab='years')
-lines(1:nyears, list.simul_3[[1]]$N1a, type='l', lwd=3, col='#2d5f17')
-lines(1:nyears, list.simul_3[[1]]$N2j, type='l', lwd=3, col='#2997af')
-lines(1:nyears, list.simul_3[[1]]$N2a, type='l', lwd=3, col='#085a6b')
-lines(1:nyears, list.simul_3[[1]]$N1jobs, type='p', lwd=3, col='#7fa626')
-lines(1:nyears, list.simul_3[[1]]$N1aobs, type='p', lwd=3, col='#2d5f17')
-lines(1:nyears, list.simul_3[[1]]$N2jobs, type='p', lwd=3, col='#2997af')
-lines(1:nyears, list.simul_3[[1]]$N2aobs, type='p', lwd=3, col='#085a6b')
-abline(h=0)
-legend('topleft',legend="Parameter set 3",bty = "n")
-mtext("C",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
-plot(1:nyears, list.simul_4[[1]]$N1j, type='l', lwd=3, ylim=c(0,300),
-     col='#7fa626', ylab='population size', xlab='years')
-lines(1:nyears, list.simul_4[[1]]$N1a, type='l', lwd=3, col='#2d5f17')
-lines(1:nyears, list.simul_4[[1]]$N2j, type='l', lwd=3, col='#2997af')
-lines(1:nyears, list.simul_4[[1]]$N2a, type='l', lwd=3, col='#085a6b')
-lines(1:nyears, list.simul_4[[1]]$N1jobs, type='p', lwd=3, col='#7fa626')
-lines(1:nyears, list.simul_4[[1]]$N1aobs, type='p', lwd=3, col='#2d5f17')
-lines(1:nyears, list.simul_4[[1]]$N2jobs, type='p', lwd=3, col='#2997af')
-lines(1:nyears, list.simul_4[[1]]$N2aobs, type='p', lwd=3, col='#085a6b')
-abline(h=0)
-legend('topleft',legend="Parameter set 4",bty = "n")
-legend('topright',col=c('#7fa626','#2d5f17','#2997af','#085a6b'),legend=c("juveniles sp.1","adults sp.1","juveniles sp.2","adults sp.2"),lty=1,lwd=3)
-mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
-dev.off()
 ###load summaries of parameter values
 load("data/summary_data1ddpriorexp.Rdata")
 inv1_par1_priorexp <- summary_inv1
@@ -93,7 +15,9 @@ overlap_beta_par1_priorexp <- beta.overlap
 qt_inv1est_par1_priorexp <- qt_inv1est
 qt_inv2est_par1_priorexp <- qt_inv2est
 competoutcome_par1_priorexp <- competoutcome
-remove(summary_inv1,summary_inv2,
+paramvalues_1 <- paramvalues
+remove(paramvalues,
+       summary_inv1,summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -114,7 +38,8 @@ overlap_beta_par2_priorexp <- beta.overlap
 qt_inv1est_par2_priorexp <- qt_inv1est
 qt_inv2est_par2_priorexp <- qt_inv2est
 competoutcome_par2_priorexp <- competoutcome
-remove(summary_inv1,summary_inv2,
+paramvalues_2 <- paramvalues
+remove(paramvalues, summary_inv1,summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -135,7 +60,9 @@ overlap_beta_par3_priorexp <- beta.overlap
 qt_inv1est_par3_priorexp <- qt_inv1est
 qt_inv2est_par3_priorexp <- qt_inv2est
 competoutcome_par3_priorexp <- competoutcome
-remove(summary_inv1,summary_inv2,
+paramvalues_3 <- paramvalues
+remove(paramvalues, 
+       summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -156,7 +83,9 @@ overlap_beta_par4_priorexp <- beta.overlap
 qt_inv1est_par4_priorexp <- qt_inv1est
 qt_inv2est_par4_priorexp <- qt_inv2est
 competoutcome_par4_priorexp <- competoutcome
-remove(summary_inv1,summary_inv2,
+paramvalues_4 <- paramvalues
+remove(paramvalues, 
+       summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -177,7 +106,8 @@ overlap_beta_par1_priorlognormlow <- beta.overlap
 qt_inv1est_par1_priorlognormlow <- qt_inv1est
 qt_inv2est_par1_priorlognormlow <- qt_inv2est
 competoutcome_par1_priorlognormlow <- competoutcome
-remove(summary_inv1,summary_inv2,
+remove(paramvalues, 
+       summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -198,7 +128,8 @@ overlap_beta_par2_priorlognormlow <- beta.overlap
 qt_inv1est_par2_priorlognormlow <- qt_inv1est
 qt_inv2est_par2_priorlognormlow <- qt_inv2est
 competoutcome_par2_priorlognormlow <- competoutcome
-remove(summary_inv1,summary_inv2,
+remove(paramvalues, 
+       summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -219,7 +150,8 @@ overlap_beta_par3_priorlognormlow <- beta.overlap
 qt_inv1est_par3_priorlognormlow <- qt_inv1est
 qt_inv2est_par3_priorlognormlow <- qt_inv2est
 competoutcome_par3_priorlognormlow <- competoutcome
-remove(summary_inv1,summary_inv2,
+remove(paramvalues, 
+       summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -240,7 +172,8 @@ overlap_beta_par4_priorlognormlow <- beta.overlap
 qt_inv1est_par4_priorlognormlow <- qt_inv1est
 qt_inv2est_par4_priorlognormlow <- qt_inv2est
 competoutcome_par4_priorlognormlow <- competoutcome
-remove(summary_inv1,summary_inv2,
+remove(paramvalues, 
+       summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -261,7 +194,8 @@ overlap_beta_par1_priorlognormhigh <- beta.overlap
 qt_inv1est_par1_priorlognormhigh <- qt_inv1est
 qt_inv2est_par1_priorlognormhigh <- qt_inv2est
 competoutcome_par1_priorlognormhigh <- competoutcome
-remove(summary_inv1,summary_inv2,
+remove(paramvalues, 
+       summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -282,7 +216,8 @@ overlap_beta_par2_priorlognormhigh <- beta.overlap
 qt_inv1est_par2_priorlognormhigh <- qt_inv1est
 qt_inv2est_par2_priorlognormhigh <- qt_inv2est
 competoutcome_par2_priorlognormhigh <- competoutcome
-remove(summary_inv1,summary_inv2,
+remove(paramvalues, 
+       summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -303,7 +238,8 @@ overlap_beta_par3_priorlognormhigh <- beta.overlap
 qt_inv1est_par3_priorlognormhigh <- qt_inv1est
 qt_inv2est_par3_priorlognormhigh <- qt_inv2est
 competoutcome_par3_priorlognormhigh <- competoutcome
-remove(summary_inv1,summary_inv2,
+remove(paramvalues, 
+       summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -324,14 +260,15 @@ overlap_beta_par4_priorlognormhigh <- beta.overlap
 qt_inv1est_par4_priorlognormhigh <- qt_inv1est
 qt_inv2est_par4_priorlognormhigh <- qt_inv2est
 competoutcome_par4_priorlognormhigh <- competoutcome
-remove(summary_inv1,summary_inv2,
+remove(paramvalues, 
+       summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
        qt_inv1est,
        qt_inv2est,
        competoutcome)
-#write and save table summarizing outcome of competition with and without uncertainty
+#write and save table S1 summarizing outcome of competition with and without uncertainty
 getrowtable <- function(competoutcome) {
   table <- matrix(NA,nrow=2,ncol=6)
   table[1,1] <- "No" #uncertainty accounted for?
@@ -367,6 +304,7 @@ tableresults[c(23,24),c(3:ncol(tableresults))] <- getrowtable(competoutcome_par4
 print(xtable(tableresults),include.rownames=FALSE)
 write.csv(tableresults,file="plots/tableresults_coexistence.csv")
 
+###Plot Figure 4: Invasion criteria for both species and the three priors
 pdf(file=paste("plots/compare_invasion.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
@@ -423,7 +361,7 @@ mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',col=c("black","black","black",'red'),legend=c("prior 1","prior 2","prior 3","true value"),pch=c(21,22,23,19))
 dev.off()
 
-######### Fujiwara invasion for alpha and beta
+####### Plot Figure S8: Fujiwara invasion for alpha and beta
 pdf(file=paste("plots/compare_Rinvasion.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
@@ -512,7 +450,7 @@ mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topleft',col=c("black","black","black",'red'),legend=c("prior 1","prior 2","prior 3","true value"),pch=c(21,22,23,19))
 dev.off()
 
-####estimates alpha interactions (fecundity)
+####Plot Figure 2: estimates alpha interactions (fecundity)
 pdf(file=paste("plots/compare_alpha_estimates.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
@@ -606,7 +544,7 @@ mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',legend="Parameter set 4",bty = "n")
 legend('topleft',col=c("black","black","black",'red'),legend=c("prior 1","prior 2","prior 3","true value"),pch=c(21,22,23,19))
 dev.off()
-####estimates beta interactions (survival)
+####Plot Figure 3: estimates beta interactions (survival)
 pdf(file=paste("plots/compare_beta_estimates.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
@@ -700,7 +638,7 @@ legend('topright',legend="Parameter set 4",bty = "n")
 legend('topleft',col=c("black","black","black",'red'),legend=c("prior 1","prior 2","prior 3","true value"),pch=c(21,22,23,19))
 dev.off()
 ##prior posterior overlap summaries
-#### pp overlap alpha interactions (fecundity)
+#### Figure S4: pp overlap alpha interactions (fecundity)
 pdf(file=paste("plots/ppoverlap_alpha.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
@@ -775,7 +713,7 @@ abline(h=0.35,lty=2,col="red")
 mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',legend="Parameter set 4",bty = "n")
 dev.off()
-#### pp overlap beta interactions (survival)
+#### Figure S5: pp overlap beta interactions (survival)
 pdf(file=paste("plots/ppoverlap_beta.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
@@ -851,7 +789,7 @@ legend('topright',legend="Parameter set 4",bty = "n")
 legend('topleft',col=c("black","black","black"),legend=c("prior 1","prior 2","prior 3"),pch=c(21,22,23))
 dev.off()
 ##coverage
-####coverage 95% alpha interactions (fecundity)
+####Figure S2: coverage 95% alpha interactions (fecundity)
 pdf(file=paste("plots/compare_alpha_coverage.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 plot(x='n',ylim=c(0,1),xlim=c(0.5,8.5),pch=16,xaxt='n',xlab='',ylab='')
@@ -896,7 +834,7 @@ mtext(par(las=1),text=c("Sp.1/1","Sp.2/2","Sp.1/2","Sp.2/1"),
 mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',legend="Parameter set 4",bty = "n")
 dev.off()
-####coverage 95% beta interactions (survival)
+####Figure S3: coverage 95% beta interactions (survival)
 pdf(file=paste("plots/compare_beta_coverage.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 plot(x='n',ylim=c(0,1),xlim=c(0.5,8.5),pch=16,xaxt='n',xlab='',ylab='')
@@ -942,7 +880,7 @@ mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',legend="Parameter set 4",bty = "n")
 dev.off()
 
-#coverage 95% for invasion criteria
+#Figure S6: coverage 95% for invasion criteria
 pdf(file=paste("plots/compare_invasion_coverage.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
@@ -979,7 +917,7 @@ mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',legend="Parameter set 4",bty = "n")
 dev.off()
 ###
-#coverage 95% for Fujiwara invasion criteria
+# Figure S9: coverage 95% for Fujiwara invasion criteria
 pdf(file=paste("plots/compare_Rinvasion_coverage.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 plot(x='n',ylim=c(0,1),xlim=c(0.5,8.5),pch=16,xaxt='n',xlab='',ylab='')
@@ -1025,7 +963,7 @@ mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('bottomright',legend="Parameter set 4",bty = "n")
 dev.off()
 
-#2d plots invasion criteria
+###Figure 5: 2d plots invasion criteria for prior 1
 pdf(file=paste("plots/invasion2D_priorexp.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(5,5,2,2),omi=c(0.1,0,0.5,0))
 colors <- rep("black", length(qt_inv1est_par1_priorexp[,1]))
@@ -1080,6 +1018,8 @@ abline(v=1,col="red",lty=2)
 mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',legend="Parameter set 4",bty = "n")
 dev.off()
+
+##Figure S7: 2D plot of invasion criteria with prior 2
 pdf(file=paste("plots/invasion2D_priolognormlow.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(5,5,2,2),omi=c(0.1,0,0.5,0))
 colors <- rep("black", length(qt_inv1est_par1_priorlognormlow[,1]))
