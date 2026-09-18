@@ -126,10 +126,10 @@ D1 <- (fert1 * phi1) / (1 - s1a)
 D2 <- (fert2 * phi2) / (1 - s2a)
 n1astarsingle <- ((- alphs[1,1] - betas[1,1]) + sqrt( (alphs[1,1] + betas[1,1])^2 -
                                                         4 * alphs[1,1] * betas[1,1] *
-                                                        (-D1 +1))) / (2 * alphs[1,1] * betas[1,1])
+                                                        (-D1 + 1))) / (2 * alphs[1,1] * betas[1,1])
 n2astarsingle <- ((- alphs[2,2] - betas[2,2]) + sqrt( (alphs[2,2] + betas[2,2])^2 -
                                                         4 * alphs[2,2] * betas[2,2] *
-                                                        (-D2 +1))) / (2 * alphs[2,2] * betas[2,2])
+                                                        (-D2 + 1))) / (2 * alphs[2,2] * betas[2,2])
 inv1 <- D1 / ((1 + betas[1,2] * n2astarsingle) * (1 + alphs[1,2] * n2astarsingle))
 inv2 <- D2 / ((1 + betas[2,1] * n1astarsingle) * (1 + alphs[2,1] * n1astarsingle))
 #estimate invasion criteria
@@ -229,19 +229,19 @@ kernel <- function(y,data,k1) {
 
   z <- 0
   for (i in 1:n ) {
-    z<-z+delta((y-data[i])/h)
+    z <- z + delta((y - data[i]) / h)
   }				            
-  z<-z/(n*h);
+  z <- z / (n * h);
 }
 
 delta <- function(u) {
   # DELTA calculates a normal kernel
   
-  y <-(exp(-u*u/2))/sqrt(2*pi);
+  y <- (exp(-u * u / 2)) / sqrt(2 * pi);
 }
-minv<-0
-maxv<-2
-freqv<-0.1#these can be lowered for final version
+minv <- 0
+maxv <- 2
+freqv <- 0.1#these can be lowered for final version
 xx <- seq(minv,maxv,freqv)
 
 beta.overlap <- array(NA,dim=c(2,2,n.simul.conv))
@@ -410,7 +410,7 @@ competoutcome
 save(competoutcome,qt_inv1est,qt_inv2est,summary_inv1,summary_inv2,
      summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
      summary_alpha,summary_beta,alpha.overlap,beta.overlap,
-     summart_phi1,summary_phi2,summary_fert1,summary_fert2,
+     summary_phi1,summary_phi2,summary_fert1,summary_fert2,
      summary_p1,summary_p2,
      file = paste0("data/summary_data",parameterset,ddpriors,".Rdata"))
 sessionInfo()
