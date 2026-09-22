@@ -1323,7 +1323,7 @@ points(pch=c(21,22,23),x=c(3,3.5,4),c(fert2_par1_priorexp[5],fert2_par1_priorlog
 abline(h=0.95,lty=2,col="red")
 mtext("A",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',legend="Parameter set 1",bty = "n")
-mtext("95% Coverage fertasion criteria", side = 3, line = 1, outer = TRUE,cex=1.2)
+mtext("95% Coverage pi", side = 3, line = 1, outer = TRUE,cex=1.2)
 
 plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
 points(pch=c(21,22,23),x=c(1,1.5,2),c(fert1_par2_priorexp[5],fert1_par2_priorlognormlow[5],fert1_par2_priorlognormhigh[5]),col="black",bg= "#7fa626",cex=2)
@@ -1359,7 +1359,7 @@ points(pch=c(21,22,23),x=c(3,3.5,4),c(phi2_par1_priorexp[5],phi2_par1_priorlogno
 abline(h=0.95,lty=2,col="red")
 mtext("A",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',legend="Parameter set 1",bty = "n")
-mtext("95% Coverage phiasion criteria", side = 3, line = 1, outer = TRUE,cex=1.2)
+mtext("95% Coverage phi", side = 3, line = 1, outer = TRUE,cex=1.2)
 
 plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
 points(pch=c(21,22,23),x=c(1,1.5,2),c(phi1_par2_priorexp[5],phi1_par2_priorlognormlow[5],phi1_par2_priorlognormhigh[5]),col="black",bg= "#7fa626",cex=2)
