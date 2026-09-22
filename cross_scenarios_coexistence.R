@@ -10,6 +10,10 @@ Rbeta1_par1_priorexp <- summary_Rbeta1
 Rbeta2_par1_priorexp <- summary_Rbeta2
 alpha_par1_priorexp <- summary_alpha
 beta_par1_priorexp <- summary_beta
+fert1_par1_priorexp <- summary_fert1
+fert2_par1_priorexp <- summary_fert2
+phi1_par1_priorexp <- summary_phi1
+phi2_par1_priorexp <- summary_phi2
 overlap_alpha_par1_priorexp <- alpha.overlap
 overlap_beta_par1_priorexp <- beta.overlap
 qt_inv1est_par1_priorexp <- qt_inv1est
@@ -17,6 +21,8 @@ qt_inv2est_par1_priorexp <- qt_inv2est
 competoutcome_par1_priorexp <- competoutcome
 paramvalues_1 <- paramvalues
 remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
        summary_inv1,summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
@@ -33,13 +39,20 @@ Rbeta1_par2_priorexp <- summary_Rbeta1
 Rbeta2_par2_priorexp <- summary_Rbeta2
 alpha_par2_priorexp <- summary_alpha
 beta_par2_priorexp <- summary_beta
+fert1_par2_priorexp <- summary_fert1
+fert2_par2_priorexp <- summary_fert2
+phi1_par2_priorexp <- summary_phi1
+phi2_par2_priorexp <- summary_phi2
 overlap_alpha_par2_priorexp <- alpha.overlap
 overlap_beta_par2_priorexp <- beta.overlap
 qt_inv1est_par2_priorexp <- qt_inv1est
 qt_inv2est_par2_priorexp <- qt_inv2est
 competoutcome_par2_priorexp <- competoutcome
 paramvalues_2 <- paramvalues
-remove(paramvalues, summary_inv1,summary_inv2,
+remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
+       summary_inv1,summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -55,14 +68,20 @@ Rbeta1_par3_priorexp <- summary_Rbeta1
 Rbeta2_par3_priorexp <- summary_Rbeta2
 alpha_par3_priorexp <- summary_alpha
 beta_par3_priorexp <- summary_beta
+fert1_par3_priorexp <- summary_fert1
+fert2_par3_priorexp <- summary_fert2
+phi1_par3_priorexp <- summary_phi1
+phi2_par3_priorexp <- summary_phi2
 overlap_alpha_par3_priorexp <- alpha.overlap
 overlap_beta_par3_priorexp <- beta.overlap
 qt_inv1est_par3_priorexp <- qt_inv1est
 qt_inv2est_par3_priorexp <- qt_inv2est
 competoutcome_par3_priorexp <- competoutcome
 paramvalues_3 <- paramvalues
-remove(paramvalues, 
-       summary_inv2,
+remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
+       summary_inv1, summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -78,14 +97,20 @@ Rbeta1_par4_priorexp <- summary_Rbeta1
 Rbeta2_par4_priorexp <- summary_Rbeta2
 alpha_par4_priorexp <- summary_alpha
 beta_par4_priorexp <- summary_beta
+fert1_par4_priorexp <- summary_fert1
+fert2_par4_priorexp <- summary_fert2
+phi1_par4_priorexp <- summary_phi1
+phi2_par4_priorexp <- summary_phi2
 overlap_alpha_par4_priorexp <- alpha.overlap
 overlap_beta_par4_priorexp <- beta.overlap
 qt_inv1est_par4_priorexp <- qt_inv1est
 qt_inv2est_par4_priorexp <- qt_inv2est
 competoutcome_par4_priorexp <- competoutcome
 paramvalues_4 <- paramvalues
-remove(paramvalues, 
-       summary_inv2,
+remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
+       summary_inv1, summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -101,13 +126,19 @@ Rbeta1_par1_priorlognormlow <- summary_Rbeta1
 Rbeta2_par1_priorlognormlow <- summary_Rbeta2
 alpha_par1_priorlognormlow <- summary_alpha
 beta_par1_priorlognormlow <- summary_beta
+fert1_par1_priorlognormlow <- summary_fert1
+fert2_par1_priorlognormlow <- summary_fert2
+phi1_par1_priorlognormlow <- summary_phi1
+phi2_par1_priorlognormlow <- summary_phi2
 overlap_alpha_par1_priorlognormlow <- alpha.overlap
 overlap_beta_par1_priorlognormlow <- beta.overlap
 qt_inv1est_par1_priorlognormlow <- qt_inv1est
 qt_inv2est_par1_priorlognormlow <- qt_inv2est
 competoutcome_par1_priorlognormlow <- competoutcome
-remove(paramvalues, 
-       summary_inv2,
+remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
+       summary_inv1, summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -123,13 +154,19 @@ Rbeta1_par2_priorlognormlow <- summary_Rbeta1
 Rbeta2_par2_priorlognormlow <- summary_Rbeta2
 alpha_par2_priorlognormlow <- summary_alpha
 beta_par2_priorlognormlow <- summary_beta
+fert1_par2_priorlognormlow <- summary_fert1
+fert2_par2_priorlognormlow <- summary_fert2
+phi1_par2_priorlognormlow <- summary_phi1
+phi2_par2_priorlognormlow <- summary_phi2
 overlap_alpha_par2_priorlognormlow <- alpha.overlap
 overlap_beta_par2_priorlognormlow <- beta.overlap
 qt_inv1est_par2_priorlognormlow <- qt_inv1est
 qt_inv2est_par2_priorlognormlow <- qt_inv2est
 competoutcome_par2_priorlognormlow <- competoutcome
-remove(paramvalues, 
-       summary_inv2,
+remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
+       summary_inv1, summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -145,13 +182,19 @@ Rbeta1_par3_priorlognormlow <- summary_Rbeta1
 Rbeta2_par3_priorlognormlow <- summary_Rbeta2
 alpha_par3_priorlognormlow <- summary_alpha
 beta_par3_priorlognormlow <- summary_beta
+fert1_par3_priorlognormlow <- summary_fert1
+fert2_par3_priorlognormlow <- summary_fert2
+phi1_par3_priorlognormlow <- summary_phi1
+phi2_par3_priorlognormlow <- summary_phi2
 overlap_alpha_par3_priorlognormlow <- alpha.overlap
 overlap_beta_par3_priorlognormlow <- beta.overlap
 qt_inv1est_par3_priorlognormlow <- qt_inv1est
 qt_inv2est_par3_priorlognormlow <- qt_inv2est
 competoutcome_par3_priorlognormlow <- competoutcome
-remove(paramvalues, 
-       summary_inv2,
+remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
+       summary_inv1, summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -167,13 +210,19 @@ Rbeta1_par4_priorlognormlow <- summary_Rbeta1
 Rbeta2_par4_priorlognormlow <- summary_Rbeta2
 alpha_par4_priorlognormlow <- summary_alpha
 beta_par4_priorlognormlow <- summary_beta
+fert1_par4_priorlognormlow <- summary_fert1
+fert2_par4_priorlognormlow <- summary_fert2
+phi1_par4_priorlognormlow <- summary_phi1
+phi2_par4_priorlognormlow <- summary_phi2
 overlap_alpha_par4_priorlognormlow <- alpha.overlap
 overlap_beta_par4_priorlognormlow <- beta.overlap
 qt_inv1est_par4_priorlognormlow <- qt_inv1est
 qt_inv2est_par4_priorlognormlow <- qt_inv2est
 competoutcome_par4_priorlognormlow <- competoutcome
-remove(paramvalues, 
-       summary_inv2,
+remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
+       summary_inv1, summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -189,13 +238,19 @@ Rbeta1_par1_priorlognormhigh <- summary_Rbeta1
 Rbeta2_par1_priorlognormhigh <- summary_Rbeta2
 alpha_par1_priorlognormhigh <- summary_alpha
 beta_par1_priorlognormhigh <- summary_beta
+fert1_par1_priorlognormhigh <- summary_fert1
+fert2_par1_priorlognormhigh <- summary_fert2
+phi1_par1_priorlognormhigh <- summary_phi1
+phi2_par1_priorlognormhigh <- summary_phi2
 overlap_alpha_par1_priorlognormhigh <- alpha.overlap
 overlap_beta_par1_priorlognormhigh <- beta.overlap
 qt_inv1est_par1_priorlognormhigh <- qt_inv1est
 qt_inv2est_par1_priorlognormhigh <- qt_inv2est
 competoutcome_par1_priorlognormhigh <- competoutcome
-remove(paramvalues, 
-       summary_inv2,
+remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
+       summary_inv1, summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -211,13 +266,19 @@ Rbeta1_par2_priorlognormhigh <- summary_Rbeta1
 Rbeta2_par2_priorlognormhigh <- summary_Rbeta2
 alpha_par2_priorlognormhigh <- summary_alpha
 beta_par2_priorlognormhigh <- summary_beta
+fert1_par2_priorlognormhigh <- summary_fert1
+fert2_par2_priorlognormhigh <- summary_fert2
+phi1_par2_priorlognormhigh <- summary_phi1
+phi2_par2_priorlognormhigh <- summary_phi2
 overlap_alpha_par2_priorlognormhigh <- alpha.overlap
 overlap_beta_par2_priorlognormhigh <- beta.overlap
 qt_inv1est_par2_priorlognormhigh <- qt_inv1est
 qt_inv2est_par2_priorlognormhigh <- qt_inv2est
 competoutcome_par2_priorlognormhigh <- competoutcome
-remove(paramvalues, 
-       summary_inv2,
+remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
+       summary_inv1, summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -233,13 +294,19 @@ Rbeta1_par3_priorlognormhigh <- summary_Rbeta1
 Rbeta2_par3_priorlognormhigh <- summary_Rbeta2
 alpha_par3_priorlognormhigh <- summary_alpha
 beta_par3_priorlognormhigh <- summary_beta
+fert1_par3_priorlognormhigh <- summary_fert1
+fert2_par3_priorlognormhigh <- summary_fert2
+phi1_par3_priorlognormhigh <- summary_phi1
+phi2_par3_priorlognormhigh <- summary_phi2
 overlap_alpha_par3_priorlognormhigh <- alpha.overlap
 overlap_beta_par3_priorlognormhigh <- beta.overlap
 qt_inv1est_par3_priorlognormhigh <- qt_inv1est
 qt_inv2est_par3_priorlognormhigh <- qt_inv2est
 competoutcome_par3_priorlognormhigh <- competoutcome
-remove(paramvalues, 
-       summary_inv2,
+remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
+       summary_inv1, summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -255,13 +322,19 @@ Rbeta1_par4_priorlognormhigh <- summary_Rbeta1
 Rbeta2_par4_priorlognormhigh <- summary_Rbeta2
 alpha_par4_priorlognormhigh <- summary_alpha
 beta_par4_priorlognormhigh <- summary_beta
+fert1_par4_priorlognormhigh <- summary_fert1
+fert2_par4_priorlognormhigh <- summary_fert2
+phi1_par4_priorlognormhigh <- summary_phi1
+phi2_par4_priorlognormhigh <- summary_phi2
 overlap_alpha_par4_priorlognormhigh <- alpha.overlap
 overlap_beta_par4_priorlognormhigh <- beta.overlap
 qt_inv1est_par4_priorlognormhigh <- qt_inv1est
 qt_inv2est_par4_priorlognormhigh <- qt_inv2est
 competoutcome_par4_priorlognormhigh <- competoutcome
-remove(paramvalues, 
-       summary_inv2,
+remove(paramvalues,
+       summary_fert1, summary_fert2,
+       summary_phi1, summary_phi2,
+       summary_inv1, summary_inv2,
        summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
        summary_alpha,summary_beta,
        alpha.overlap,beta.overlap,
@@ -361,7 +434,7 @@ mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',col=c("black","black","black",'red'),legend=c("prior 1","prior 2","prior 3","true value"),pch=c(21,22,23,19))
 dev.off()
 
-####### Plot Figure S8: Fujiwara invasion for alpha and beta
+####### Plot Figure S12: Fujiwara invasion for alpha and beta
 pdf(file=paste("plots/compare_Rinvasion.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
@@ -917,7 +990,7 @@ mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',legend="Parameter set 4",bty = "n")
 dev.off()
 ###
-# Figure S9: coverage 95% for Fujiwara invasion criteria
+# Figure S13: coverage 95% for Fujiwara invasion criteria
 pdf(file=paste("plots/compare_Rinvasion_coverage.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 plot(x='n',ylim=c(0,1),xlim=c(0.5,8.5),pch=16,xaxt='n',xlab='',ylab='')
@@ -1127,5 +1200,190 @@ abline(v=paramvalues_1$fert2,col="red",lwd=2)
 mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend("topright", legend=c("Prior", "True value"),
        col=c("black","red"), lty=c(1,1),lwd=2, cex=1)
+dev.off()
+
+####Plot Figure S8: estimates of pi 
+pdf(file=paste("plots/compare_pi_estimates.pdf",sep=""),width=8.6,height=8.6)
+par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
+
+plot(x='n',ylim=c(0,300),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+segments(lwd=5,c(1,1.5,2),c(fert1_par1_priorexp[4],fert1_par1_priorlognormlow[4],fert1_par1_priorlognormhigh[4]),c(1,1.5,2),c(fert1_par1_priorexp[3],fert1_par1_priorlognormlow[3],fert1_par1_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(1,1.5,2),c(fert1_par1_priorexp[2],fert1_par1_priorlognormlow[2],fert1_par1_priorlognormhigh[2]),col="black",bg= "#7fa626",cex=2)
+points(pch=19,x=c(1,1.5,2),c(fert1_par1_priorexp[1],fert1_par1_priorlognormlow[1],fert1_par1_priorlognormhigh[1]),col="red",cex=1)
+
+segments(lwd=5,c(3,3.5,4),c(fert2_par1_priorexp[4],fert2_par1_priorlognormlow[4],fert2_par1_priorlognormhigh[4]),c(3,3.5,4),c(fert2_par1_priorexp[3],fert2_par1_priorlognormlow[3],fert2_par1_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(3,3.5,4),c(fert2_par1_priorexp[2],fert2_par1_priorlognormlow[2],fert2_par1_priorlognormhigh[2]),col="black",bg="#2997af",cex=2)
+points(pch=19,x=c(3,3.5,4),c(fert2_par1_priorexp[1],fert2_par1_priorlognormlow[1],fert2_par1_priorlognormhigh[1]),col="red",cex=1)
+abline(h=1)
+mtext("A",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topleft',legend="Parameter set 1",bty = "n")
+plot(x='n',ylim=c(0,300),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+segments(lwd=5,c(1,1.5,2),c(fert1_par2_priorexp[4],fert1_par2_priorlognormlow[4],fert1_par2_priorlognormhigh[4]),c(1,1.5,2),c(fert1_par2_priorexp[3],fert1_par2_priorlognormlow[3],fert1_par2_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(1,1.5,2),c(fert1_par2_priorexp[2],fert1_par2_priorlognormlow[2],fert1_par2_priorlognormhigh[2]),col="black",bg= "#7fa626",cex=2)
+points(pch=19,x=c(1,1.5,2),c(fert1_par2_priorexp[1],fert1_par2_priorlognormlow[1],fert1_par2_priorlognormhigh[1]),col="red",cex=1)
+
+segments(lwd=5,c(3,3.5,4),c(fert2_par2_priorexp[4],fert2_par2_priorlognormlow[4],fert2_par2_priorlognormhigh[4]),c(3,3.5,4),c(fert2_par2_priorexp[3],fert2_par2_priorlognormlow[3],fert2_par2_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(3,3.5,4),c(fert2_par2_priorexp[2],fert2_par2_priorlognormlow[2],fert2_par2_priorlognormhigh[2]),col="black",bg="#2997af",cex=2)
+points(pch=19,x=c(3,3.5,4),c(fert2_par2_priorexp[1],fert2_par2_priorlognormlow[1],fert2_par2_priorlognormhigh[1]),col="red",cex=1)
+abline(h=1)
+mtext("B",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topleft',legend="Parameter set 2",bty = "n")
+mtext("Mean estimated pi", side = 3, line = 1, outer = TRUE,cex=1.2)
+plot(x='n',ylim=c(0,300),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+segments(lwd=5,c(1,1.5,2),c(fert1_par3_priorexp[4],fert1_par3_priorlognormlow[4],fert1_par3_priorlognormhigh[4]),c(1,1.5,2),c(fert1_par3_priorexp[3],fert1_par3_priorlognormlow[3],fert1_par3_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(1,1.5,2),c(fert1_par3_priorexp[2],fert1_par3_priorlognormlow[2],fert1_par3_priorlognormhigh[2]),col="black",bg= "#7fa626",cex=2)
+points(pch=19,x=c(1,1.5,2),c(fert1_par3_priorexp[1],fert1_par3_priorlognormlow[1],fert1_par3_priorlognormhigh[1]),col="red",cex=1)
+
+segments(lwd=5,c(3,3.5,4),c(fert2_par3_priorexp[4],fert2_par3_priorlognormlow[4],fert2_par3_priorlognormhigh[4]),c(3,3.5,4),c(fert2_par3_priorexp[3],fert2_par3_priorlognormlow[3],fert2_par3_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(3,3.5,4),c(fert2_par3_priorexp[2],fert2_par3_priorlognormlow[2],fert2_par3_priorlognormhigh[2]),col="black",bg="#2997af",cex=2)
+points(pch=19,x=c(3,3.5,4),c(fert2_par3_priorexp[1],fert2_par3_priorlognormlow[1],fert2_par3_priorlognormhigh[1]),col="red",cex=1)
+abline(h=1)
+mtext("C",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topleft',legend="Parameter set 3",bty = "n")
+mtext(par(las=1),text=c("Species 1","Species 2"),
+      at=c(1.5,3.5), side=1,line=1,adj=NA,cex=1,padj=NA)
+
+plot(x='n',ylim=c(0,300),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+segments(lwd=5,c(1,1.5,2),c(fert1_par4_priorexp[4],fert1_par4_priorlognormlow[4],fert1_par4_priorlognormhigh[4]),c(1,1.5,2),c(fert1_par4_priorexp[3],fert1_par4_priorlognormlow[3],fert1_par4_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(1,1.5,2),c(fert1_par4_priorexp[2],fert1_par4_priorlognormlow[2],fert1_par4_priorlognormhigh[2]),col="black",bg= "#7fa626",cex=2)
+points(pch=19,x=c(1,1.5,2),c(fert1_par4_priorexp[1],fert1_par4_priorlognormlow[1],fert1_par4_priorlognormhigh[1]),col="red",cex=1)
+
+segments(lwd=5,c(3,3.5,4),c(fert2_par4_priorexp[4],fert2_par4_priorlognormlow[4],fert2_par4_priorlognormhigh[4]),c(3,3.5,4),c(fert2_par4_priorexp[3],fert2_par4_priorlognormlow[3],fert2_par4_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(3,3.5,4),c(fert2_par4_priorexp[2],fert2_par4_priorlognormlow[2],fert2_par4_priorlognormhigh[2]),col="black",bg="#2997af",cex=2)
+points(pch=19,x=c(3,3.5,4),c(fert2_par4_priorexp[1],fert2_par4_priorlognormlow[1],fert2_par4_priorlognormhigh[1]),col="red",cex=1)
+abline(h=1)
+legend('topleft',legend="Parameter set 4",bty = "n")
+mtext(par(las=1),text=c("Species 1","Species 2"),
+      at=c(1.5,3.5),line=1)
+mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topright',col=c("black","black","black",'red'),legend=c("prior 1","prior 2","prior 3","true value"),pch=c(21,22,23,19))
+dev.off()
+####Plot Figure S9: estimates of phi 
+pdf(file=paste("plots/compare_phi_estimates.pdf",sep=""),width=8.6,height=8.6)
+par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
+
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+segments(lwd=5,c(1,1.5,2),c(phi1_par1_priorexp[4],phi1_par1_priorlognormlow[4],phi1_par1_priorlognormhigh[4]),c(1,1.5,2),c(phi1_par1_priorexp[3],phi1_par1_priorlognormlow[3],phi1_par1_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(1,1.5,2),c(phi1_par1_priorexp[2],phi1_par1_priorlognormlow[2],phi1_par1_priorlognormhigh[2]),col="black",bg= "#7fa626",cex=2)
+points(pch=19,x=c(1,1.5,2),c(phi1_par1_priorexp[1],phi1_par1_priorlognormlow[1],phi1_par1_priorlognormhigh[1]),col="red",cex=1)
+
+segments(lwd=5,c(3,3.5,4),c(phi2_par1_priorexp[4],phi2_par1_priorlognormlow[4],phi2_par1_priorlognormhigh[4]),c(3,3.5,4),c(phi2_par1_priorexp[3],phi2_par1_priorlognormlow[3],phi2_par1_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(3,3.5,4),c(phi2_par1_priorexp[2],phi2_par1_priorlognormlow[2],phi2_par1_priorlognormhigh[2]),col="black",bg="#2997af",cex=2)
+points(pch=19,x=c(3,3.5,4),c(phi2_par1_priorexp[1],phi2_par1_priorlognormlow[1],phi2_par1_priorlognormhigh[1]),col="red",cex=1)
+
+mtext("A",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topleft',legend="Parameter set 1",bty = "n")
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+segments(lwd=5,c(1,1.5,2),c(phi1_par2_priorexp[4],phi1_par2_priorlognormlow[4],phi1_par2_priorlognormhigh[4]),c(1,1.5,2),c(phi1_par2_priorexp[3],phi1_par2_priorlognormlow[3],phi1_par2_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(1,1.5,2),c(phi1_par2_priorexp[2],phi1_par2_priorlognormlow[2],phi1_par2_priorlognormhigh[2]),col="black",bg= "#7fa626",cex=2)
+points(pch=19,x=c(1,1.5,2),c(phi1_par2_priorexp[1],phi1_par2_priorlognormlow[1],phi1_par2_priorlognormhigh[1]),col="red",cex=1)
+
+segments(lwd=5,c(3,3.5,4),c(phi2_par2_priorexp[4],phi2_par2_priorlognormlow[4],phi2_par2_priorlognormhigh[4]),c(3,3.5,4),c(phi2_par2_priorexp[3],phi2_par2_priorlognormlow[3],phi2_par2_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(3,3.5,4),c(phi2_par2_priorexp[2],phi2_par2_priorlognormlow[2],phi2_par2_priorlognormhigh[2]),col="black",bg="#2997af",cex=2)
+points(pch=19,x=c(3,3.5,4),c(phi2_par2_priorexp[1],phi2_par2_priorlognormlow[1],phi2_par2_priorlognormhigh[1]),col="red",cex=1)
+
+mtext("B",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topleft',legend="Parameter set 2",bty = "n")
+mtext("Mean estimated phi", side = 3, line = 1, outer = TRUE,cex=1.2)
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+segments(lwd=5,c(1,1.5,2),c(phi1_par3_priorexp[4],phi1_par3_priorlognormlow[4],phi1_par3_priorlognormhigh[4]),c(1,1.5,2),c(phi1_par3_priorexp[3],phi1_par3_priorlognormlow[3],phi1_par3_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(1,1.5,2),c(phi1_par3_priorexp[2],phi1_par3_priorlognormlow[2],phi1_par3_priorlognormhigh[2]),col="black",bg= "#7fa626",cex=2)
+points(pch=19,x=c(1,1.5,2),c(phi1_par3_priorexp[1],phi1_par3_priorlognormlow[1],phi1_par3_priorlognormhigh[1]),col="red",cex=1)
+
+segments(lwd=5,c(3,3.5,4),c(phi2_par3_priorexp[4],phi2_par3_priorlognormlow[4],phi2_par3_priorlognormhigh[4]),c(3,3.5,4),c(phi2_par3_priorexp[3],phi2_par3_priorlognormlow[3],phi2_par3_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(3,3.5,4),c(phi2_par3_priorexp[2],phi2_par3_priorlognormlow[2],phi2_par3_priorlognormhigh[2]),col="black",bg="#2997af",cex=2)
+points(pch=19,x=c(3,3.5,4),c(phi2_par3_priorexp[1],phi2_par3_priorlognormlow[1],phi2_par3_priorlognormhigh[1]),col="red",cex=1)
+
+mtext("C",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topleft',legend="Parameter set 3",bty = "n")
+mtext(par(las=1),text=c("Species 1","Species 2"),
+      at=c(1.5,3.5), side=1,line=1,adj=NA,cex=1,padj=NA)
+
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+segments(lwd=5,c(1,1.5,2),c(phi1_par4_priorexp[4],phi1_par4_priorlognormlow[4],phi1_par4_priorlognormhigh[4]),c(1,1.5,2),c(phi1_par4_priorexp[3],phi1_par4_priorlognormlow[3],phi1_par4_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(1,1.5,2),c(phi1_par4_priorexp[2],phi1_par4_priorlognormlow[2],phi1_par4_priorlognormhigh[2]),col="black",bg= "#7fa626",cex=2)
+points(pch=19,x=c(1,1.5,2),c(phi1_par4_priorexp[1],phi1_par4_priorlognormlow[1],phi1_par4_priorlognormhigh[1]),col="red",cex=1)
+
+segments(lwd=5,c(3,3.5,4),c(phi2_par4_priorexp[4],phi2_par4_priorlognormlow[4],phi2_par4_priorlognormhigh[4]),c(3,3.5,4),c(phi2_par4_priorexp[3],phi2_par4_priorlognormlow[3],phi2_par4_priorlognormhigh[3]))
+points(pch=c(21,22,23),x=c(3,3.5,4),c(phi2_par4_priorexp[2],phi2_par4_priorlognormlow[2],phi2_par4_priorlognormhigh[2]),col="black",bg="#2997af",cex=2)
+points(pch=19,x=c(3,3.5,4),c(phi2_par4_priorexp[1],phi2_par4_priorlognormlow[1],phi2_par4_priorlognormhigh[1]),col="red",cex=1)
+
+legend('topleft',legend="Parameter set 4",bty = "n")
+mtext(par(las=1),text=c("Species 1","Species 2"),
+      at=c(1.5,3.5),line=1)
+mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('bottomright',col=c("black","black","black",'red'),legend=c("prior 1","prior 2","prior 3","true value"),pch=c(21,22,23,19))
+dev.off()
+#Figure S10: coverage 95% for pi
+pdf(file=paste("plots/compare_pi_coverage.pdf",sep=""),width=8.6,height=8.6)
+par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+points(pch=c(21,22,23),x=c(1,1.5,2),c(fert1_par1_priorexp[5],fert1_par1_priorlognormlow[5],fert1_par1_priorlognormhigh[5]),col="black",bg= "#7fa626",cex=2)
+points(pch=c(21,22,23),x=c(3,3.5,4),c(fert2_par1_priorexp[5],fert2_par1_priorlognormlow[5],fert2_par1_priorlognormhigh[5]),col="black",bg="#2997af",cex=2)
+abline(h=0.95,lty=2,col="red")
+mtext("A",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topright',legend="Parameter set 1",bty = "n")
+mtext("95% Coverage fertasion criteria", side = 3, line = 1, outer = TRUE,cex=1.2)
+
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+points(pch=c(21,22,23),x=c(1,1.5,2),c(fert1_par2_priorexp[5],fert1_par2_priorlognormlow[5],fert1_par2_priorlognormhigh[5]),col="black",bg= "#7fa626",cex=2)
+points(pch=c(21,22,23),x=c(3,3.5,4),c(fert2_par2_priorexp[5],fert2_par2_priorlognormlow[5],fert2_par2_priorlognormhigh[5]),col="black",bg="#2997af",cex=2)
+abline(h=0.95,lty=2,col="red")
+mtext("B",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topright',legend="Parameter set 2",bty = "n")
+
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+points(pch=c(21,22,23),x=c(1,1.5,2),c(fert1_par3_priorexp[5],fert1_par3_priorlognormlow[5],fert1_par3_priorlognormhigh[5]),col="black",bg= "#7fa626",cex=2)
+points(pch=c(21,22,23),x=c(3,3.5,4),c(fert2_par3_priorexp[5],fert2_par3_priorlognormlow[5],fert2_par3_priorlognormhigh[5]),col="black",bg="#2997af",cex=2)
+abline(h=0.95,lty=2,col="red")
+mtext(par(las=1),text=c("Species 1","Species 2"),
+      at=c(1.5,3.5),side=1,line=1,adj=NA,cex=1,padj=NA)
+mtext("C",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topright',legend="Parameter set 3",bty = "n")
+
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+points(pch=c(21,22,23),x=c(1,1.5,2),c(fert1_par4_priorexp[5],fert1_par4_priorlognormlow[5],fert1_par4_priorlognormhigh[5]),col="black",bg= "#7fa626",cex=2)
+points(pch=c(21,22,23),x=c(3,3.5,4),c(fert2_par4_priorexp[5],fert2_par4_priorlognormlow[5],fert2_par4_priorlognormhigh[5]),col="black",bg="#2997af",cex=2)
+abline(h=0.95,lty=2,col="red")
+mtext(par(las=1),text=c("Species 1","Species 2"),
+      at=c(1.5,3.5),line=1)
+mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topright',legend="Parameter set 4",bty = "n")
+dev.off()
+#Figure S11: coverage 95% for phi
+pdf(file=paste("plots/compare_phi_coverage.pdf",sep=""),width=8.6,height=8.6)
+par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+points(pch=c(21,22,23),x=c(1,1.5,2),c(phi1_par1_priorexp[5],phi1_par1_priorlognormlow[5],phi1_par1_priorlognormhigh[5]),col="black",bg= "#7fa626",cex=2)
+points(pch=c(21,22,23),x=c(3,3.5,4),c(phi2_par1_priorexp[5],phi2_par1_priorlognormlow[5],phi2_par1_priorlognormhigh[5]),col="black",bg="#2997af",cex=2)
+abline(h=0.95,lty=2,col="red")
+mtext("A",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topright',legend="Parameter set 1",bty = "n")
+mtext("95% Coverage phiasion criteria", side = 3, line = 1, outer = TRUE,cex=1.2)
+
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+points(pch=c(21,22,23),x=c(1,1.5,2),c(phi1_par2_priorexp[5],phi1_par2_priorlognormlow[5],phi1_par2_priorlognormhigh[5]),col="black",bg= "#7fa626",cex=2)
+points(pch=c(21,22,23),x=c(3,3.5,4),c(phi2_par2_priorexp[5],phi2_par2_priorlognormlow[5],phi2_par2_priorlognormhigh[5]),col="black",bg="#2997af",cex=2)
+abline(h=0.95,lty=2,col="red")
+mtext("B",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topright',legend="Parameter set 2",bty = "n")
+
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+points(pch=c(21,22,23),x=c(1,1.5,2),c(phi1_par3_priorexp[5],phi1_par3_priorlognormlow[5],phi1_par3_priorlognormhigh[5]),col="black",bg= "#7fa626",cex=2)
+points(pch=c(21,22,23),x=c(3,3.5,4),c(phi2_par3_priorexp[5],phi2_par3_priorlognormlow[5],phi2_par3_priorlognormhigh[5]),col="black",bg="#2997af",cex=2)
+abline(h=0.95,lty=2,col="red")
+mtext(par(las=1),text=c("Species 1","Species 2"),
+      at=c(1.5,3.5),side=1,line=1,adj=NA,cex=1,padj=NA)
+mtext("C",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topright',legend="Parameter set 3",bty = "n")
+
+plot(x='n',ylim=c(0,1),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
+points(pch=c(21,22,23),x=c(1,1.5,2),c(phi1_par4_priorexp[5],phi1_par4_priorlognormlow[5],phi1_par4_priorlognormhigh[5]),col="black",bg= "#7fa626",cex=2)
+points(pch=c(21,22,23),x=c(3,3.5,4),c(phi2_par4_priorexp[5],phi2_par4_priorlognormlow[5],phi2_par4_priorlognormhigh[5]),col="black",bg="#2997af",cex=2)
+abline(h=0.95,lty=2,col="red")
+mtext(par(las=1),text=c("Species 1","Species 2"),
+      at=c(1.5,3.5),line=1)
+mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
+legend('topright',legend="Parameter set 4",bty = "n")
 dev.off()
 sessionInfo()
