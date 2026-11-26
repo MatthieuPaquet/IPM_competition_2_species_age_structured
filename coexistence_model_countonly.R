@@ -10,8 +10,8 @@ ddpriors <- "ddpriorexp"
 #number of simulated datasets
 nsim <- 100
 #sample sizes
-#nyears <- 30
-nyears <- 60
+nyears <- 30
+#nyears <- 60
 #adapted from parameter sets in Bardon&Barraquand
 fert1 <- 30
 fert2 <- 25
