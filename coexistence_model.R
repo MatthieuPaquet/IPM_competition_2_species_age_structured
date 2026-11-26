@@ -9,8 +9,8 @@ samplers <- "AF_slice"
 #samplers <- "defaultsamplers"
 #samplers <- "RW_block"
 #Use exponential or lognormal priors for density dependent slope parameters
-#PRIOR <- "EXP"
-PRIOR <- "LOGLOW"
+PRIOR <- "EXP"
+#PRIOR <- "LOGLOW"
 #PRIOR <- "LOGHIGH"
 if (PRIOR == "EXP") {
   ddpriors <- "ddpriorexp"

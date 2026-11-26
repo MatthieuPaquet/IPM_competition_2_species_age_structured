@@ -1,7 +1,8 @@
 library(latex2exp)
 library(xtable)
+nyears <- 30
 ###load summaries of parameter values
-load("data/summary_data_count_only1ddpriorexp.Rdata")
+load(file = paste("data/summary_data_count_only",nyears,"years1ddpriorexp.Rdata",sep=""))
 inv1_par1_priorexp <- summary_inv1
 inv2_par1_priorexp <- summary_inv2
 Ralpha1_par1_priorexp <- summary_Ralpha1
@@ -30,7 +31,7 @@ remove(paramvalues,
        qt_inv1est,
        qt_inv2est,
        competoutcome)
-load("data/summary_data_count_only2ddpriorexp.Rdata")
+load(file = paste("data/summary_data_count_only",nyears,"years2ddpriorexp.Rdata",sep=""))
 inv1_par2_priorexp <- summary_inv1
 inv2_par2_priorexp <- summary_inv2
 Ralpha1_par2_priorexp <- summary_Ralpha1
@@ -59,7 +60,7 @@ remove(paramvalues,
        qt_inv1est,
        qt_inv2est,
        competoutcome)
-load("data/summary_data_count_only3ddpriorexp.Rdata")
+load(file = paste("data/summary_data_count_only",nyears,"years3ddpriorexp.Rdata",sep=""))
 inv1_par3_priorexp <- summary_inv1
 inv2_par3_priorexp <- summary_inv2
 Ralpha1_par3_priorexp <- summary_Ralpha1
@@ -88,7 +89,7 @@ remove(paramvalues,
        qt_inv1est,
        qt_inv2est,
        competoutcome)
-load("data/summary_data_count_only4ddpriorexp.Rdata")
+load(file = paste("data/summary_data_count_only",nyears,"years4ddpriorexp.Rdata",sep=""))
 inv1_par4_priorexp <- summary_inv1
 inv2_par4_priorexp <- summary_inv2
 Ralpha1_par4_priorexp <- summary_Ralpha1
@@ -143,10 +144,10 @@ tableresults[c(3,4),c(3:ncol(tableresults))] <- getrowtable(competoutcome_par2_p
 tableresults[c(5,6),c(3:ncol(tableresults))] <- getrowtable(competoutcome_par3_priorexp)
 tableresults[c(7,8),c(3:ncol(tableresults))] <- getrowtable(competoutcome_par4_priorexp)
 print(xtable(tableresults),include.rownames=FALSE)
-write.csv(tableresults,file="plots/tableresults_coexistence_count_only.csv")
+write.csv(tableresults,file=paste("plots/tableresults_coexistence_count_only",nyears,"years.csv",sep=""))
 
 ###Invasion criteria for both species
-pdf(file=paste("plots/compare_invasion_count_only.pdf",sep=""),width=8.6,height=8.6)
+pdf(file=paste("plots/compare_invasion_count_only",nyears,"years.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
 plot(x='n',ylim=c(0,15),xlim=c(0.5,4.5),pch=16,xaxt='n',xlab='',ylab='')
@@ -201,7 +202,7 @@ legend('topright',col=c("black",'red'),legend=c("prior 1","true value"),pch=c(21
 dev.off()
 
 ####Plot estimates alpha interactions (fecundity)
-pdf(file=paste("plots/compare_alpha_estimates_count_only.pdf",sep=""),width=8.6,height=8.6)
+pdf(file=paste("plots/compare_alpha_estimates_count_only",nyears,"years.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
 plot(x='n',ylim=c(0,1.2),xlim=c(0.5,8.5),pch=16,xaxt='n',xlab='',ylab='')
@@ -279,7 +280,7 @@ legend('topright',legend="Parameter set 4",bty = "n")
 legend('topleft',col=c("black",'red'),legend=c("prior 1","true value"),pch=c(21,19))
 dev.off()
 ####Plot estimates beta interactions (survival)
-pdf(file=paste("plots/compare_beta_estimates_count_only.pdf",sep=""),width=8.6,height=8.6)
+pdf(file=paste("plots/compare_beta_estimates_count_only",nyears,"years.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
 plot(x='n',ylim=c(0,1.2),xlim=c(0.5,8.5),pch=16,xaxt='n',xlab='',ylab='')
@@ -359,7 +360,7 @@ dev.off()
 
 ##prior posterior overlap summaries
 #### pp overlap alpha interactions (fecundity)
-pdf(file=paste("plots/ppoverlap_alpha_countonly.pdf",sep=""),width=8.6,height=8.6)
+pdf(file=paste("plots/ppoverlap_alpha_countonly",nyears,"years.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
 plot(x='n',ylim=c(0,1),xlim=c(0.5,8.5),pch=16,xaxt='n',xlab='',ylab='')
@@ -420,7 +421,7 @@ mtext("D",side = 3, adj = 0.05, line = 1,cex=1.5,padj = 0.5)
 legend('topright',legend="Parameter set 4",bty = "n")
 dev.off()
 #### Figure pp overlap beta interactions (survival)
-pdf(file=paste("plots/ppoverlap_beta_count_only.pdf",sep=""),width=8.6,height=8.6)
+pdf(file=paste("plots/ppoverlap_beta_count_only",nyears,"years.pdf",sep=""),width=8.6,height=8.6)
 par(mfrow=c(2,2),mar=c(2,3,2,2),omi=c(0.1,0,0.5,0))
 
 plot(x='n',ylim=c(0,1),xlim=c(0.5,8.5),pch=16,xaxt='n',xlab='',ylab='')

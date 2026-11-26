@@ -5,7 +5,7 @@
 setwd("~/Nextcloud/IPM_competition_2_species_age_structured")
 library(nimble)
 library(mcmcplots)
-parameterset <- 1
+parameterset <- 4
 ddpriors <- "ddpriorexp"
 #number of simulated datasets
 nsim <- 100

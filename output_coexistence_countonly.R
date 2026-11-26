@@ -357,5 +357,5 @@ save(paramvalues,competoutcome,qt_inv1est,qt_inv2est,summary_inv1,summary_inv2,
      summary_Ralpha1,summary_Ralpha2,summary_Rbeta1,summary_Rbeta2,
      summary_alpha,summary_beta,alpha.overlap,beta.overlap,
      summary_phi1,summary_phi2,summary_fert1,summary_fert2,
-     file = paste0("data/summary_data_count_only",parameterset,ddpriors,".Rdata"))
+     file = paste0("data/summary_data_count_only",nyears,"years",parameterset,ddpriors,".Rdata"))
 sessionInfo()
